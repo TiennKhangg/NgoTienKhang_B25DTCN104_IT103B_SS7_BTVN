@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN3</title>
+</head>
+<body>
+    <script>
+        let player=[];
+        let playerId= []
+        let choie;
+        let total = Number(prompt("Nhập số lượng cầu thủ: "));
+        function positions(choice){
+            switch(choice){
+                case 1: return "Thủ môn";
+                case 2: return "Hậu vệ";
+                case 3: return "Tiền vệ";
+                case 4: return "Tiền đạo";
+                default: return null;
+            }
+        }
+        for(let i = 0; i < total; i++){
+            let id;
+            while(true){
+                id = prompt(`Nhập ID cầu thủ ${i +1}`).trim().toUpperCase();
+                if(id === ""){
+                    alert("Không được để trống ID");
+                    continue;
+                }
+                
+                if(playerId.includes(id)){
+                    alert("ID đã tồn tại");
+                } else{
+                    break;
+                }
+            }
+            let name;
+            while(true){
+                name = prompt(`Nhập tên cầu thủ ${i + 1}`).trim();
+                if(name.length === 0){
+                    alert("Không được để trống tên");
+                } else{
+                    break;
+                }
+            }
+            let position;
+            while(true){
+                let choice = Number(prompt( "Chọn vị trí:\n1=Thủ môn\n2=Hậu vệ\n3=Tiền vệ\n4=Tiền đạo"));
+                position = positions(choice);
+                if(position === null){
+                    alert("Không hợp lệ");
+                } else{
+                    break;
+                }
+            }
+            playerId.push(id);
+            player.push(`${id} - ${name} - ${position}`);
+        }
+        
+        function printTeamRoster(total){
+            for ( let i = 0; i < total; i++){
+                console.log(`${player}${br}`);
+            }
+        }
+        printTeamRoster(total);
+    </script>
+</body>
+</html>

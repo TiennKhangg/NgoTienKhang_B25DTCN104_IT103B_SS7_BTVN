@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN5</title>
+</head>
+
+<body>
+    <script>
+        let players = [
+            "P001-Nguyễn Văn A-Thủ môn",
+            "P002-Trần Thị B-Hậu vệ",
+            "P003-Lê Văn C-Hậu vệ",
+            "P004-Phạm Văn D-Tiền vệ",
+            "P005-Hoàng Thị E-Tiền đạo",
+            "P006-Vũ Minh F-Tiền đạo",
+            "P007-Đặng Văn G-Thủ môn",
+        ];
+        function getAllPositions() {
+            let count = {
+                "Thủ môn": 0,
+                "Hậu vệ": 0,
+                "Tiền vệ": 0,
+                "Tiền đạo": 0,
+            }
+            for (let i = 0; i < players.length; i++) {
+                let part = players[i].split("-");
+                let position = part[2]
+                count[position]++;
+            }
+            let resuit = [];
+            for(let key in count){
+                if(count[key] > 0){
+                    resuit.push(key);
+                }
+            }
+            return resuit;
+
+        }
+        function findPlayersWithLongestName(){
+            let LongestName = "";
+            let LongesLength = 0;
+            for (let i = 0; i < players.length; i++) {
+                let part = players[i].split("-");
+                let name = part[1]
+                if ( LongestName < name.length ){
+                    LongesLength = name.length;
+                    LongestName = name;
+                }
+            }
+            return LongestName;
+        }
+        let letter = prompt("Nhập ký tự để tìm kiếm").toLowerCase();
+        function countPlayersStartingWithLetter(letter) {
+            let count = 0;
+
+            for (let i = 0; i < players.length; i++) {
+                let part = players[i].split("-");
+                let name = part[1];
+                let firstLetter = name.charAt(0).toLowerCase();
+
+                if (firstLetter === letter) {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+        console.log(getAllPositions());
+        console.log(findPlayersWithLongestName());
+        console.log(countPlayersStartingWithLetter(letter));
+    </script>
+</body>
+
+</html>

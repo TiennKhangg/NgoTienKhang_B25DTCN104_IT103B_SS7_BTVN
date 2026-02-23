@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN6</title>
+</head>
+
+<body>
+    <script>
+        let players = [
+            "P001-Nguyễn Văn A-Thủ môn",
+            "P002-Trần Thị B-Hậu vệ",
+            "P003-Lê Văn C-Hậu vệ",
+            "P004-Phạm Văn D-Tiền vệ",
+            "P005-Hoàng Thị E-Tiền đạo",
+            "P006-Vũ Minh F-Tiền đạo",
+            "P007-Đặng Văn G-Thủ môn",
+        ];
+        function getShortestPlayerName() {
+            let part = players[0].split("-");
+            let shortestName = part[1];
+            for (let i = 0; i < players.length; i++) {
+                let part = players[i].split("-");
+                let name = part[1];
+                if(shortestName.length > name.length){
+                    shortestName = name;
+
+                }
+            }
+            return shortestName;
+        }
+        let length = Number(prompt("Nhập số lượng ký tự "));
+        function countPlayersWithPositionLengthGreaterThan(length){
+            let resuit = [];
+            for ( let i = 0; i < players.length; i++){
+                let part = players[1].split("-");
+                let name  = part[1];
+                if(length < name.length){
+                    resuit.push(name);
+                }
+            }
+            return resuit;
+        }
+        console.log(getShortestPlayerName());
+        console.log(countPlayersWithPositionLengthGreaterThan(length));
+    </script>
+</body>
+
+</html>

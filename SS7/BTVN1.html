@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN1</title>
+</head>
+<body>
+    <script>
+        let total = Number(prompt("Nhập tổng số lượng cầu thủ"));
+        let playerId = [];
+        let playerPositions = [];
+       
+        function input(total){
+            for( let i = 0; i < total; i++){
+                let Id;
+                while(true){
+                    Id = prompt(`Nhập mã cầu thủ ${i + 1}`);
+                    if(playerId.includes(Id)){
+                        alert("ID đã tồn tại");
+                    } else{
+                        break;
+                    }
+                }
+                let Positions = prompt(`Nhập ví trí cầu thủ ${i + 1}`);
+                playerId.push(Id);
+                playerPositions.push(Positions);
+            }
+        }
+        
+        function printTeamRoster(total){
+            console.log("Danh sách đội bóng")
+            for(let i = 0; i < total; i++){
+                console.log(`${i + 1}- Mã : ${playerId[i]} - Vị trí : ${playerPositions[i]} ${br}`);
+            }
+        }
+        input(total);
+        printTeamRoster(total);
+
+    </script>
+</body>
+</html>

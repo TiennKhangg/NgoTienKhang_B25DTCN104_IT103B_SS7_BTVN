@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVN2</title>
+</head>
+<body>
+    <script>
+        let playerIds = ["P001", "P002", "P003", "P004", "P005"];
+        let playerNames = [
+            "Nguyễn Văn A",
+            "Trần Thị B",
+            "Lê Văn C",
+            "Phạm Văn D",
+            "Hoàng Thị E",
+        ];
+        let playerJerseyNumbers = [10, 7, 8, 9, 11];
+        let total = playerJerseyNumbers.length;
+        function printTeamRoster(total){
+            for( let i = 0; i < total; i++){
+                console.log(
+                    `Mã cầu thủ :${playerIds[i]}
+                    Tên cầu thủ :${playerNames[i]} 
+                    Số áo :${playerJerseyNumbers[i]}`
+                )
+            }
+        }
+        
+        function updatePlayerNameAndJersey(total){
+            let idUpdate = false;
+            let playerId=prompt("Nhập ID cầu thủ muốn cập nhật:");
+            for ( let i = 0; i < total; i++){
+                if(playerId === playerIds[i]){
+                    idUpdate = true;
+                    let newName = prompt("Nhập tên mới");
+                    let newJerseyNumber = prompt("Nhập số áo mới");
+                    playerNames[i] = newName;
+                    playerJerseyNumbers[i] = newJerseyNumber;
+                }
+            }
+            if(!idUpdate){
+                alert("Không tìm thấy cầu thủ");
+            }
+        }
+    
+        printTeamRoster(total);
+        updatePlayerNameAndJersey(total);
+        console.log("Sau khi cập nhật :");
+        printTeamRoster(total);
+    </script>
+</body>
+</html> 
